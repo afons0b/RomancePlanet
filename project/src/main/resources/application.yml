@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: romance-planet
+
+  flyway:
+    enabled: true
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://127.0.0.1:5433/romance_planet}
+    username: ${SPRING_DATASOURCE_USERNAME:romance_planet}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}

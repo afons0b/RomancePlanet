@@ -1,0 +1,11 @@
+CREATE TABLE worlds (
+    id UUID PRIMARY KEY,
+    couple_id UUID NOT NULL UNIQUE REFERENCES couples (id),
+    love_total INTEGER NOT NULL DEFAULT 0,
+    state VARCHAR(20) NOT NULL DEFAULT 'DECAYING',
+    version BIGINT NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT ck_worlds_love_total CHECK (love_total >= 0),
+    CONSTRAINT ck_worlds_state CHECK (state IN ('DECAYING', 'NEUTRAL', 'BLOOMING'))
+);

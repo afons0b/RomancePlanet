@@ -1,0 +1,21 @@
+name: romance-planet
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: romance_planet
+      POSTGRES_USER: romance_planet
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?Defina SPRING_DATASOURCE_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - romance-planet-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U romance_planet -d romance_planet"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  romance-planet-db:

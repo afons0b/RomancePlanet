@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5433/romance_planet
+    username: romance_planet
+    password: ${SPRING_DATASOURCE_PASSWORD}
