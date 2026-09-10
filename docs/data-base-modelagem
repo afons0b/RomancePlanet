@@ -1,0 +1,435 @@
+# Romance Planet — Modelagem do Banco de Dados (MVP 0.1)
+
+## 1. Objetivo
+
+Este documento define a primeira modelagem do banco de dados do Romance Planet.
+
+O MVP 0.1 deve permitir que:
+
+1. uma pessoa crie uma conta;
+2. envie um convite para outra pessoa;
+3. duas pessoas formem um casal;
+4. o casal receba automaticamente um mundo compartilhado;
+5. cada parceiro deixe uma mensagem diária na lareira;
+6. cada parceiro responda ao quiz diário;
+7. essas interações gerem pontos de Amor;
+8. o Amor altere o estado visual do mundo.
+
+Não entram nesta modelagem inicial: horta, fotos, chat, carteiro, NPCs, praia, colina, notificações, assinaturas, cosméticos e recursos sociais.
+
+---
+
+## 2. Tecnologia e convenções
+
+- Banco: PostgreSQL.
+- Identificadores: UUID gerado pela aplicação ou pelo PostgreSQL.
+- Datas e horas: `TIMESTAMPTZ`, sempre persistidas em UTC.
+- Datas de mecânicas diárias: `DATE`, calculada conforme o fuso do casal.
+- Nomes no banco: `snake_case` e no plural.
+- Valores fechados, como status e tipos: enums no Java e `CHECK` no banco.
+- Toda mudança estrutural deve ser feita por migration, usando Flyway.
+- Senhas nunca são armazenadas em texto puro.
+
+### Decisões importantes
+
+- `love_transactions` é a fonte do histórico de Amor.
+- `worlds.love_total` é um valor consolidado para leitura rápida.
+- Os dois devem ser atualizados na mesma transação do Spring.
+- O cliente mobile nunca calcula nem concede pontos de Amor.
+- Repetir uma requisição não pode gerar pontos duplicados.
+- As regras de pontuação pertencem ao backend, não ao banco nem ao Flutter.
+
+---
+
+## 3. Diagrama entidade-relacionamento
+
+```mermaid
+erDiagram
+    USERS ||--o{ COUPLE_INVITES : sends
+    USERS ||--o{ COUPLE_INVITES : receives
+    USERS ||--o{ COUPLE_MEMBERS : joins
+    COUPLES ||--|{ COUPLE_MEMBERS : contains
+    COUPLES ||--|| WORLDS : owns
+    COUPLES ||--o{ FIREPLACE_MESSAGES : receives
+    USERS ||--o{ FIREPLACE_MESSAGES : writes
+    QUIZ_QUESTIONS ||--o{ DAILY_QUIZZES : supplies
+    COUPLES ||--o{ DAILY_QUIZZES : receives
+    DAILY_QUIZZES ||--o{ QUIZ_ANSWERS : has
+    USERS ||--o{ QUIZ_ANSWERS : submits
+    COUPLES ||--o{ LOVE_TRANSACTIONS : earns
+    USERS ||--o{ LOVE_TRANSACTIONS : causes
+```
+
+### Cardinalidades principais
+
+- Um casal possui exatamente dois membros ativos.
+- Um usuário pode participar de no máximo um casal ativo no MVP.
+- Um casal possui exatamente um mundo.
+- Cada membro pode deixar no máximo uma mensagem na lareira por dia.
+- Cada casal recebe no máximo um quiz por dia.
+- Cada membro pode dar no máximo uma resposta para cada quiz diário.
+- Uma interação premiável gera no máximo uma transação de Amor.
+
+---
+
+## 4. Tabelas
+
+### 4.1. `users`
+
+Representa uma pessoa cadastrada.
+
+| Coluna | Tipo | Obrigatória | Regra |
+|---|---|---:|---|
+| `id` | UUID | Sim | Chave primária |
+| `display_name` | VARCHAR(80) | Sim | Nome exibido no app |
+| `email` | VARCHAR(254) | Sim | Armazenado normalizado em minúsculas |
+| `password_hash` | VARCHAR(255) | Não | Usado apenas se a autenticação for própria |
+| `auth_provider` | VARCHAR(30) | Sim | `LOCAL`, `GOOGLE` ou `APPLE` |
+| `auth_subject` | VARCHAR(255) | Não | ID do usuário no provedor externo |
+| `status` | VARCHAR(20) | Sim | `ACTIVE`, `BLOCKED` ou `DELETED` |
+| `created_at` | TIMESTAMPTZ | Sim | Data de criação |
+| `updated_at` | TIMESTAMPTZ | Sim | Data da última alteração |
+
+Restrições:
+
+- `UNIQUE (email)` usando o valor normalizado.
+- `UNIQUE (auth_provider, auth_subject)` quando `auth_subject` não for nulo.
+- Se `auth_provider = 'LOCAL'`, `password_hash` deve estar preenchido.
+- Exclusão de conta deve ser tratada posteriormente por anonimização ou exclusão controlada; não usar `ON DELETE CASCADE` indiscriminadamente.
+
+### 4.2. `couple_invites`
+
+Representa o convite usado para formar um casal.
+
+| Coluna | Tipo | Obrigatória | Regra |
+|---|---|---:|---|
+| `id` | UUID | Sim | Chave primária |
+| `sender_id` | UUID | Sim | FK para `users.id` |
+| `recipient_id` | UUID | Não | FK para `users.id`, quando o destinatário já tem conta |
+| `recipient_email` | VARCHAR(254) | Sim | E-mail normalizado do destinatário |
+| `token_hash` | VARCHAR(255) | Sim | Hash do token enviado; o token puro não é persistido |
+| `status` | VARCHAR(20) | Sim | `PENDING`, `ACCEPTED`, `REJECTED`, `EXPIRED` ou `CANCELLED` |
+| `expires_at` | TIMESTAMPTZ | Sim | Prazo de validade |
+| `accepted_at` | TIMESTAMPTZ | Não | Preenchido ao aceitar |
+| `created_at` | TIMESTAMPTZ | Sim | Data de criação |
+| `updated_at` | TIMESTAMPTZ | Sim | Data da última alteração |
+
+Restrições:
+
+- O remetente não pode convidar o próprio e-mail.
+- Só pode existir um convite pendente do mesmo remetente para o mesmo e-mail.
+- Um convite só pode ser aceito se estiver `PENDING` e ainda não tiver expirado.
+- A aceitação cria `couples`, dois registros em `couple_members` e `worlds` na mesma transação.
+
+### 4.3. `couples`
+
+Representa o vínculo e serve como raiz dos dados compartilhados.
+
+| Coluna | Tipo | Obrigatória | Regra |
+|---|---|---:|---|
+| `id` | UUID | Sim | Chave primária |
+| `status` | VARCHAR(20) | Sim | `ACTIVE` ou `ENDED` |
+| `timezone` | VARCHAR(50) | Sim | Ex.: `America/Belem` |
+| `created_from_invite_id` | UUID | Sim | FK única para `couple_invites.id` |
+| `created_at` | TIMESTAMPTZ | Sim | Data de criação |
+| `ended_at` | TIMESTAMPTZ | Não | Data de encerramento do vínculo |
+
+O fuso do casal define quando começa e termina um “dia” para lareira e quiz. Alterações de fuso precisam de regra de negócio para não liberar duas interações no mesmo dia real.
+
+### 4.4. `couple_members`
+
+Liga usuários a casais. É preferível a colocar `partner_1_id` e `partner_2_id` diretamente em `couples`, pois evita diferenciar artificialmente os parceiros e permite manter histórico do vínculo.
+
+| Coluna | Tipo | Obrigatória | Regra |
+|---|---|---:|---|
+| `id` | UUID | Sim | Chave primária |
+| `couple_id` | UUID | Sim | FK para `couples.id` |
+| `user_id` | UUID | Sim | FK para `users.id` |
+| `joined_at` | TIMESTAMPTZ | Sim | Entrada no casal |
+| `left_at` | TIMESTAMPTZ | Não | Saída; nulo enquanto ativo |
+
+Restrições:
+
+- `UNIQUE (couple_id, user_id)`.
+- Índice único parcial em `user_id WHERE left_at IS NULL`, garantindo no máximo um casal ativo por usuário.
+- A regra de exatamente dois membros ativos deve ser validada pelo service durante a criação/aceitação do casal.
+
+### 4.5. `worlds`
+
+Representa o estado consolidado do mundo compartilhado.
+
+| Coluna | Tipo | Obrigatória | Regra |
+|---|---|---:|---|
+| `id` | UUID | Sim | Chave primária |
+| `couple_id` | UUID | Sim | FK única para `couples.id` |
+| `love_total` | INTEGER | Sim | Começa em `0`, nunca negativo |
+| `state` | VARCHAR(20) | Sim | `DECAYING`, `NEUTRAL` ou `BLOOMING` |
+| `version` | BIGINT | Sim | Controle de concorrência com optimistic locking |
+| `created_at` | TIMESTAMPTZ | Sim | Data de criação |
+| `updated_at` | TIMESTAMPTZ | Sim | Data da última alteração |
+
+Estados iniciais:
+
+| Amor total | Estado no banco | Exibição em português |
+|---:|---|---|
+| `0` a `29` | `DECAYING` | Decadente |
+| `30` a `99` | `NEUTRAL` | Neutro |
+| `100` ou mais | `BLOOMING` | Florescente |
+
+O estado é recalculado pelo backend sempre que `love_total` muda. No MVP 0.1, o Amor apenas cresce; o decaimento será especificado antes de ser implementado.
+
+### 4.6. `fireplace_messages`
+
+Armazena a mensagem diária de cada parceiro na lareira.
+
+| Coluna | Tipo | Obrigatória | Regra |
+|---|---|---:|---|
+| `id` | UUID | Sim | Chave primária |
+| `couple_id` | UUID | Sim | FK para `couples.id` |
+| `author_id` | UUID | Sim | FK para `users.id` |
+| `interaction_date` | DATE | Sim | Dia no fuso do casal |
+| `content` | VARCHAR(280) | Sim | Texto curto ou emoji |
+| `created_at` | TIMESTAMPTZ | Sim | Momento exato do envio |
+
+Restrições:
+
+- `UNIQUE (couple_id, author_id, interaction_date)`.
+- O autor precisa ser membro ativo do casal.
+- Conteúdo não pode ficar vazio depois de remover espaços.
+- Mensagens não podem ser editadas no MVP, evitando inconsistência com o ritual já pontuado.
+
+Regra de Amor adotada no MVP:
+
+- A primeira mensagem de cada parceiro no dia gera `+5`.
+- Quando os dois participam, o total diário chega a `+10`.
+- Não existe bônus adicional de `+10`; isso evita transformar a regra em `+20` por acidente.
+
+### 4.7. `quiz_questions`
+
+Banco de perguntas disponíveis para o quiz.
+
+| Coluna | Tipo | Obrigatória | Regra |
+|---|---|---:|---|
+| `id` | UUID | Sim | Chave primária |
+| `text` | VARCHAR(500) | Sim | Enunciado |
+| `answer_type` | VARCHAR(20) | Sim | Inicialmente `TEXT` |
+| `active` | BOOLEAN | Sim | Permite retirar uma pergunta do sorteio |
+| `created_at` | TIMESTAMPTZ | Sim | Data de criação |
+| `updated_at` | TIMESTAMPTZ | Sim | Data da última alteração |
+
+Perguntas existentes não devem ser apagadas se já tiverem sido usadas; devem ser desativadas.
+
+### 4.8. `daily_quizzes`
+
+Materializa qual pergunta foi atribuída a um casal em determinado dia.
+
+| Coluna | Tipo | Obrigatória | Regra |
+|---|---|---:|---|
+| `id` | UUID | Sim | Chave primária |
+| `couple_id` | UUID | Sim | FK para `couples.id` |
+| `question_id` | UUID | Sim | FK para `quiz_questions.id` |
+| `quiz_date` | DATE | Sim | Dia no fuso do casal |
+| `status` | VARCHAR(20) | Sim | `OPEN`, `COMPLETED` ou `EXPIRED` |
+| `result` | VARCHAR(20) | Não | `MATCH` ou `DIFFERENT` após duas respostas |
+| `awarded_points` | INTEGER | Não | `15` para combinação ou `5` para diferença |
+| `completed_at` | TIMESTAMPTZ | Não | Momento da segunda resposta |
+| `created_at` | TIMESTAMPTZ | Sim | Data de criação |
+
+Restrições:
+
+- `UNIQUE (couple_id, quiz_date)`.
+- A pontuação só pode ser concedida depois da segunda resposta válida.
+- `result`, `awarded_points` e `completed_at` devem ser preenchidos juntos.
+
+### 4.9. `quiz_answers`
+
+Armazena as respostas individuais.
+
+| Coluna | Tipo | Obrigatória | Regra |
+|---|---|---:|---|
+| `id` | UUID | Sim | Chave primária |
+| `daily_quiz_id` | UUID | Sim | FK para `daily_quizzes.id` |
+| `user_id` | UUID | Sim | FK para `users.id` |
+| `answer_text` | VARCHAR(500) | Sim | Resposta original |
+| `normalized_answer` | VARCHAR(500) | Sim | Resposta normalizada para comparação |
+| `created_at` | TIMESTAMPTZ | Sim | Momento da resposta |
+
+Restrições:
+
+- `UNIQUE (daily_quiz_id, user_id)`.
+- O usuário precisa ser membro ativo do casal dono do quiz.
+- A resposta de um parceiro não deve ser revelada ao outro antes de ambos responderem.
+- No primeiro MVP, a comparação pode ignorar maiúsculas, espaços duplicados e acentos. Comparação semântica com IA fica fora do escopo.
+
+### 4.10. `love_transactions`
+
+Livro-razão imutável que registra de onde vieram os pontos de Amor.
+
+| Coluna | Tipo | Obrigatória | Regra |
+|---|---|---:|---|
+| `id` | UUID | Sim | Chave primária |
+| `couple_id` | UUID | Sim | FK para `couples.id` |
+| `actor_user_id` | UUID | Não | FK para `users.id`; pode ser nulo para eventos do sistema |
+| `type` | VARCHAR(40) | Sim | `FIREPLACE_MESSAGE`, `QUIZ_MATCH` ou `QUIZ_DIFFERENT` |
+| `points` | INTEGER | Sim | Valor concedido |
+| `source_type` | VARCHAR(40) | Sim | `FIREPLACE_MESSAGE` ou `DAILY_QUIZ` |
+| `source_id` | UUID | Sim | ID do registro que originou os pontos |
+| `interaction_date` | DATE | Sim | Dia da mecânica no fuso do casal |
+| `created_at` | TIMESTAMPTZ | Sim | Data de criação |
+
+Restrições:
+
+- `UNIQUE (source_type, source_id)`, garantindo idempotência da recompensa.
+- `points > 0` no MVP 0.1.
+- Registros não devem ser editados nem apagados.
+- Para corrigir uma pontuação no futuro, deve-se criar uma transação compensatória, após o modelo passar a aceitar valores negativos.
+
+---
+
+## 5. Índices mínimos
+
+Além das chaves primárias e restrições únicas:
+
+```sql
+CREATE INDEX idx_couple_invites_recipient_email_status
+    ON couple_invites (recipient_email, status);
+
+CREATE INDEX idx_fireplace_messages_couple_date
+    ON fireplace_messages (couple_id, interaction_date);
+
+CREATE INDEX idx_daily_quizzes_couple_date
+    ON daily_quizzes (couple_id, quiz_date);
+
+CREATE INDEX idx_love_transactions_couple_created_at
+    ON love_transactions (couple_id, created_at DESC);
+
+CREATE UNIQUE INDEX uq_active_couple_per_user
+    ON couple_members (user_id)
+    WHERE left_at IS NULL;
+
+CREATE UNIQUE INDEX uq_pending_invite_sender_recipient
+    ON couple_invites (sender_id, recipient_email)
+    WHERE status = 'PENDING';
+```
+
+Não criar índices adicionais “por precaução”. Novos índices devem responder a consultas reais e ser confirmados com métricas ou `EXPLAIN ANALYZE`.
+
+---
+
+## 6. Fluxos transacionais
+
+### 6.1. Aceitar convite
+
+Tudo ocorre em uma única transação:
+
+1. bloquear ou reler o convite para evitar aceite simultâneo;
+2. verificar status e validade;
+3. confirmar que remetente e destinatário não possuem outro casal ativo;
+4. criar `couples`;
+5. criar os dois `couple_members`;
+6. criar `worlds` com `love_total = 0` e `state = DECAYING`;
+7. marcar o convite como `ACCEPTED`.
+
+Se qualquer etapa falhar, nenhuma alteração deve permanecer.
+
+### 6.2. Enviar mensagem à lareira
+
+Tudo ocorre em uma única transação:
+
+1. validar que o usuário pertence ao casal ativo;
+2. calcular `interaction_date` usando o fuso do casal;
+3. inserir `fireplace_messages`;
+4. inserir `love_transactions` com `+5` e a mensagem como origem;
+5. incrementar `worlds.love_total`;
+6. recalcular `worlds.state`;
+7. confirmar a transação.
+
+As restrições únicas protegem contra clique duplo e requisições repetidas.
+
+### 6.3. Responder ao quiz
+
+1. validar membro, dia e status do quiz;
+2. inserir `quiz_answers`;
+3. se for a primeira resposta, manter o quiz aberto e não pontuar;
+4. se for a segunda, comparar as respostas;
+5. definir resultado e pontos (`+15` ou `+5`);
+6. inserir uma única `love_transactions` usando o quiz diário como origem;
+7. atualizar Amor e estado do mundo;
+8. marcar o quiz como `COMPLETED`.
+
+---
+
+## 7. Consultas que o modelo precisa suportar
+
+- Buscar o usuário autenticado e seu casal ativo.
+- Buscar os dois membros de um casal.
+- Obter o estado atual do mundo.
+- Verificar se o usuário já participou da lareira hoje.
+- Buscar as duas mensagens da lareira de um dia.
+- Buscar ou criar o quiz do casal para hoje.
+- Verificar quais parceiros já responderam ao quiz sem revelar a resposta.
+- Somar ou listar as origens do Amor do casal.
+- Recalcular `worlds.love_total` a partir de `love_transactions` para auditoria.
+
+---
+
+## 8. Regras de segurança e privacidade
+
+- Toda consulta a dados íntimos deve validar a associação do usuário ao casal.
+- Nunca aceitar `couple_id` do cliente como prova de autorização.
+- Mensagens e respostas de quiz nunca são públicas.
+- Logs não devem registrar mensagens, respostas, tokens, hashes ou senhas.
+- O token de convite deve ser aleatório, expirar e ser armazenado somente como hash.
+- Respostas da API devem usar DTOs; entidades JPA não devem ser serializadas diretamente.
+- O histórico de Amor pode expor tipo, pontos e data, mas não deve vazar conteúdo privado por associação indevida.
+
+---
+
+## 9. O que não deve ser modelado agora
+
+As seguintes tabelas só serão criadas quando suas funcionalidades entrarem no escopo:
+
+- `garden_plots`, `plants` e `plant_actions`;
+- `memories` e arquivos de fotos;
+- `chat_messages` e entregas do carteiro;
+- `areas` e `world_unlocked_areas`;
+- `npcs` e estados de NPCs;
+- `world_events`;
+- `notifications` e dispositivos push;
+- compras, assinaturas e cosméticos;
+- visitas e configurações sociais.
+
+O mapa visual também não deve ser salvo como um grande JSON em `worlds`. Cada funcionalidade ganhará sua própria modelagem quando for implementada.
+
+---
+
+## 10. Ordem sugerida das migrations
+
+```text
+V1__create_users.sql
+V2__create_couple_invites.sql
+V3__create_couples_and_members.sql
+V4__create_worlds.sql
+V5__create_fireplace.sql
+V6__create_quizzes.sql
+V7__create_love_transactions.sql
+V8__create_initial_indexes.sql
+```
+
+Durante o desenvolvimento inicial, antes de existir ambiente compartilhado ou dados importantes, migrations ainda não publicadas podem ser reorganizadas. Depois disso, uma migration aplicada nunca deve ser alterada; correções recebem uma nova migration.
+
+---
+
+## 11. Primeira entrega técnica
+
+A primeira entrega de ponta a ponta estará pronta quando este cenário funcionar:
+
+1. dois usuários formam um casal por convite;
+2. o backend cria automaticamente um mundo com zero Amor;
+3. um parceiro deixa uma mensagem e gera `+5`;
+4. o outro deixa sua mensagem no mesmo dia e gera mais `+5`;
+5. o histórico mostra as duas origens;
+6. ao cruzar 30 pontos, o mundo muda de `DECAYING` para `NEUTRAL`;
+7. repetir qualquer requisição não duplica mensagem nem pontos.
+
+Esse fluxo valida a fundação técnica do Romance Planet antes da inclusão das demais mecânicas.

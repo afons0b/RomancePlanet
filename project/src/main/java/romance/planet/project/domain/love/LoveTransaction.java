@@ -15,11 +15,16 @@ import jakarta.persistence.UniqueConstraint;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.Immutable;
 import romance.planet.project.domain.couple.Couple;
 import romance.planet.project.domain.user.User;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Immutable
 @Table(
@@ -64,16 +69,4 @@ public class LoveTransaction {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    protected LoveTransaction() {
-    }
-
-    public UUID getId() { return id; }
-    public Couple getCouple() { return couple; }
-    public User getActorUser() { return actorUser; }
-    public LoveTransactionType getType() { return type; }
-    public int getPoints() { return points; }
-    public LoveSourceType getSourceType() { return sourceType; }
-    public UUID getSourceId() { return sourceId; }
-    public LocalDate getInteractionDate() { return interactionDate; }
-    public Instant getCreatedAt() { return createdAt; }
 }

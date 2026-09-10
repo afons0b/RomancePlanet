@@ -13,10 +13,15 @@ import jakarta.persistence.UniqueConstraint;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import romance.planet.project.domain.couple.Couple;
 import romance.planet.project.domain.user.User;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(
         name = "fireplace_messages",
@@ -49,13 +54,4 @@ public class FireplaceMessage {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    protected FireplaceMessage() {
-    }
-
-    public UUID getId() { return id; }
-    public Couple getCouple() { return couple; }
-    public User getAuthor() { return author; }
-    public LocalDate getInteractionDate() { return interactionDate; }
-    public String getContent() { return content; }
-    public Instant getCreatedAt() { return createdAt; }
 }

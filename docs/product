@@ -1,0 +1,903 @@
+# Romance Planet — Documento de Produto
+
+> **Um app para casais onde o amor deles cultiva um mundo vivo.**
+> Não é um jogo com função de casal. É um app de casal com alma de jogo.
+
+---
+
+## 1. Visão Geral
+
+O casal tem um **mundo próprio**, começando do zero, pouco povoado. Conforme fortalecem o amor deles através do app, o mundo evolui:
+
+- Fica mais bonito e próspero
+- A população cresce
+- O status do mundo melhora
+- As pessoas ficam de bom humor
+- A paz reina e eventos felizes acontecem
+
+**O oposto também é verdade:** se o amor diminui, o mundo entra em decadência — tempestades, conflitos, tragédias, brigas, habitantes mal-humorados e eventos negativos.
+
+O app é um **refúgio diário** que o casal visita juntos. Às vezes é só pra deixar uma flor. Às vezes é pra passear pelas memórias. Às vezes é pra descobrir que uma nova área apareceu. Nunca é uma obrigação. Sempre um convite.
+
+> *"O casal não joga o mundo. O mundo acompanha o casal."*
+
+---
+
+## 1.5. Origem do Romance Planet
+
+O Romance Planet nasceu de uma experiência real — de uma dificuldade genuína em se conectar.
+
+O criador do app conheceu uma garota chamada **Juliana**. Ela era caótica conversando: do nada mandava fotos de coisas banais do dia dela, pulava de assunto em assunto, e ele ficava ali tentando render cada tópico, buscando ordem no meio do turbilhão dela. Ele nunca sabia se aquilo era desinteresse ou apenas o caos natural dela — uma forma diferente, mas igualmente válida, de existir e de querer dividir a vida com alguém.
+
+Foi daí que surgiu a ideia: *e se existisse um lugar mais organizado, mais gentil, onde dois mundos diferentes pudessem se encontrar?* Um espaço onde o amor não dependesse de acompanhar o ritmo caótico das mensagens, mas onde cada pequena interação — um quiz, uma mensagem na lareira, uma flor plantada — construísse algo visível, algo que crescesse mesmo quando as palavras falhassem.
+
+Infelizmente, a história deles não durou muito. A insegurança e a ansiedade falaram mais alto, e o que poderia ter sido não foi. Mas o afeto dela permaneceu. E o Romance Planet é, em parte, uma forma de honrar isso.
+
+> *"Às vezes o caos é só amor que não sabe se organizar."*
+
+---
+
+## 2. Conceito Central
+
+### 2.1. Filosofia do Produto
+
+- **App primeiro, jogo por baixo:** abre rápido, interação de 30 segundos, interface familiar.
+- **O mundo é um espelho do relacionamento:** o estado visual e emocional do mundo reflete diretamente a saúde do amor do casal.
+- **Interação indireta:** o casal não controla personagens no mapa. Eles tocam em elementos do mundo e realizam ações de casal (quiz, mensagens, dates). O mundo reage a essas ações sozinho.
+- **Descoberta progressiva:** conforme o amor acumula, novas áreas, construções, biomas e animações são revelados.
+- **Convite, não cobrança:** o mundo deve aguentar 2-3 dias sem interação antes de começar a decair — e mesmo assim, de forma reversível e gentil.
+
+### 2.2. O Loop Emocional
+
+```
+Casal interage no app (quiz, mensagem, date...)
+        ↓
+    Gera "Amor" (recurso invisível)
+        ↓
+    Mundo reage visualmente
+        ↓
+    Eventos e descobertas acontecem
+        ↓
+    Casal abre o app e se emociona
+        ↓
+    Motivação para continuar interagindo
+```
+
+---
+
+## 3. Mecânicas de Interação do Casal
+
+O casal interage com o mundo através de ações de relacionamento. Nenhuma delas exige mais de 2-3 minutos.
+
+### 3.1. Lareira Central (Interação Diária Principal)
+
+- Todo dia, cada parceiro pode tocar na lareira e deixar uma **mensagem curta** (texto ou emoji) para o outro.
+- Quando os dois deixaram mensagem, o mundo ganha **+10 amor**.
+- Se só um deixou: **+5 amor**.
+- Visual: fogo pequeno → fogo médio → fogueira grande → forja iluminando a vila.
+- **Tempo:** 20 segundos por pessoa.
+
+### 3.2. Horta do Amor (Cooperativo Assíncrono)
+
+- Parceiro A **planta** uma semente (escolhe o tipo: flor comum, rara, árvore).
+- Parceiro B **rega** com um toque.
+- Depois de 24h, qualquer um dos dois **colhe**.
+- Colher dá **+5 amor** e a planta fica decorando o mundo para sempre.
+- A horta vai de um canteiro simples para um **jardim botânico** com estufas, fontes e borboletas.
+- **Tempo:** 10 segundos cada ação.
+
+### 3.3. Quiz do Casal (1 por Dia)
+
+- 1 pergunta sorteada do banco (ex: *"Qual foi o primeiro filme que vocês assistiram juntos?"*).
+- Cada um responde no seu tempo.
+- Se as respostas combinam (ou são aceitas como válidas): **+15 amor**.
+- Se não combinam: **+5 amor** mesmo assim (não punir).
+- **Tempo:** 1 minuto.
+
+### 3.4. Registro de Dates
+
+- Botão simples para registrar quando tiveram um encontro na vida real.
+- Registrar um date gera **+20 amor**.
+- No mundo, aparece um **festivalzinho na praça** como celebração visual.
+
+### 3.5. Mensagens de Carinho
+
+- **Chat interno** do casal com um charme especial.
+- Botão **"Enviar pelo Carteiro"**: a mensagem aparece normal no chat, mas quando o parceiro abre o app, ele vê o **carteiro andando** pela vila entregando a carta (animação de 3 segundos).
+- Outras formas de entrega: **coruja** (para declarações) e **barquinho** (para mensagens na praia).
+
+### 3.6. Carinho Virtual
+
+- Toque rápido na tela para enviar um "carinho" para o parceiro.
+- Gera **+2 amor**.
+- Pode ser um abraço, um beijo ou um aperto de mão — escolhido aleatoriamente ou pelo usuário.
+
+### 3.7. Árvore das Lembranças
+
+- O casal pode **colar 1 foto por semana** na árvore.
+- Os NPCs da vila "aparecem sentados perto" quando há foto nova.
+- Funciona como um **álbum de memórias vivo** dentro do mundo.
+
+### 3.8. Minigames Cooperativos
+
+Ideias para futuras versões:
+- **Labirinto de Memórias:** labirinto gerado a partir de fotos do casal. Só completo se os dois escolherem caminhos complementares.
+- **Orquestra do Amor:** cada um toca uma parte de uma música em momentos diferentes. Quando completam, o mundo todo ouve a melodia.
+- **Jardim Astral:** jardim que só floresce se um rega de manhã e o outro de noite.
+
+---
+
+## 4. O Mundo
+
+### 4.1. Estrutura do Mapa
+
+O mapa começa pequeno e vai crescendo conforme o amor acumula.
+
+#### Fase 1 — Vila Inicial (Já Começa Com)
+- Lareira Central
+- Horta do Amor
+- Árvore das Lembranças
+- 3 NPCs fixos
+
+#### Fase 2 — Praia (Desbloqueia com 50 pts de Amor)
+- Barquinho de mensagens
+- 2 NPCs novos
+- Clima de praia (ondas, gaivotas)
+
+#### Fase 3 — Colina (Desbloqueia com 120 pts de Amor)
+- Coruja das declarações
+- 1 NPC novo
+- Vista panorâmica do mundo
+- Céu com mais espaço para constelações
+
+#### Fase 4+ — Futuras Expansões
+- Floresta Encantada
+- Cidade dos Sonhos
+- Pico da Intimidade
+- Vale da Confiança
+
+### 4.2. Desbloqueio de Áreas
+
+O mapa começa com **névoa nas bordas**. Conforme o amor acumula, a névoa se dissipa e revela novas áreas.
+
+> *"Uma trilha foi encontrada! Toque para revelar o Vale dos Sussurros."*
+
+Dentro da nova área podem existir:
+- Novo ponto de interação (lago, banco de mensagens)
+- Novos NPCs que chegam ao mundo
+- Novas plantas/sementes para a horta
+- Novas construções que aparecem sozinhas
+
+### 4.3. Estados Visuais do Mundo
+
+O mundo tem **3 estados visuais principais** que mudam conforme o nível de amor:
+
+| Amor | Estado | Visual |
+|------|--------|--------|
+| **Alto** (100+) | Florescente | Céu azul/rosa, flores no chão, NPCs sorrindo, pássaros voando, construções decoradas |
+| **Médio** (30-100) | Neutro | Dia comum, céu azul, NPCs neutros, mundo funcional |
+| **Baixo** (<30) | Decadente | Céu cinza, chuva, NPCs cabisbaixos, folhas caídas, casa apagada, fumaça triste |
+
+### 4.4. Eventos que Acontecem Sozinhos
+
+O mundo tem uma **timeline diária**. O casal abre o app e vê o que aconteceu:
+
+**Dia Feliz:**
+> 🌅 **Manhã** — *O ferreiro Tomas acordou cedo e consertou o portão da vila.*
+> ☀️ **Tarde** — *O amor de vocês trouxe um clima perfeito. As crianças brincaram no rio.*
+> 🌙 **Noite** — *A vila fez uma fogueira em homenagem ao casal que cuida dela.*
+
+**Dia Triste:**
+> 🌧️ **Manhã** — *Nuvens cinzas cobriram a ilha. O pescador não saiu de casa.*
+> ⚡ **Tarde** — *O clima está tenso. As árvores parecem murchas.*
+> 🌑 **Noite** — *A vila dormiu cedo, em silêncio. Parece que sente falta de calor.*
+
+### 4.5. NPCs
+
+Cada NPC tem **personalidade, nome e frases** que mudam conforme o estado do mundo.
+
+#### NPCs do MVP (Vila Inicial)
+
+| NPC | Personalidade | Quando o Mundo está Feliz | Quando o Mundo está Triste |
+|-----|--------------|---------------------------|----------------------------|
+| **Prefeito** | Sábio e gentil | *"A vila nunca esteve tão radiante!"* | *"As ruas estão frias ultimamente... será que vocês têm parado pra conversar?"* |
+| **Florista** | Alegre e atenta | *"As flores que vocês plantaram estão perfumando a praça toda!"* | *"Faz tempo que não vejo flores novas por aqui..."* |
+| **Criança** | Curiosa e brincalhona | *"Eu quero crescer e ser igual a vocês dois!"* | *"Por que o céu está tão cinza?"* |
+
+#### NPCs Especiais — A Praia
+
+##### Juliana
+
+Juliana é uma homenagem à origem do Romance Planet. Ela representa o caos, a espontaneidade e a beleza de amar de forma desorganizada — mas genuína.
+
+**Visual:** Uma garota sentada na areia, rodeada de **fotos flutuantes** no ar ao redor dela. Cada foto é uma imagem pequena, meio torta, como se tivessem sido tiradas no impulso: um prato de comida, o céu, um momento aleatório do dia. Ela olha pro horizonte, sorrindo meio de lado.
+
+**Comportamento:** Ela não fica parada. Ela **pula de lugar em lugar** no mapa — hoje está na praia, amanhã perto da lareira, depois no topo da colina. Caótica, imprevisível, mas sempre presente.
+
+**Frases:**
+
+> *"Eu sei que eu mando muita coisa aleatória... mas é que tudo me lembra de contar pra alguém, sabe?"*
+
+> *"Você sempre tentava acompanhar meu raciocínio. Ninguém nunca fez isso."*
+
+> *"Às vezes o caos é só amor que não sabe se organizar."*
+
+> *"Eu mandava foto do almoço, do céu, do Apollo... e você ficava lá, tentando entender. Obrigada por tentar."*
+
+> *"Não era desinteresse. Era o contrário. Era tanto interesse que eu não sabia onde guardar."*
+
+Quando o mundo está **feliz**:
+
+> *"Olha como o mundo de vocês tá lindo. Vocês conseguiram o que a gente não teve tempo de construir. E tá tudo bem."*
+
+##### Apollo
+
+Apollo é o gatinho de três patas da Juliana. Ele está **sempre com ela** — não é um NPC separado, é companhia.
+
+**Visual:** Um gato laranja com três patinhas, sentado ao lado dela ou tentando alcançar uma das fotos flutuantes. Manca devagar quando anda.
+
+**Interação:** Se você tocar no Apollo, ele não fala. Ele só **ronrona** (vibração do celular) e faz um movimento de cabeça, como quem reconhece carinho. Às vezes ele tenta correr atrás de uma borboleta e tropeça — mas levanta e vai de novo.
+
+**Frase da Juliana sobre ele:**
+
+> *"O Apollo nasceu com três patas, mas ele nunca soube disso. Pra ele, ele sempre correu do jeito dele."*
+
+#### NPCs da Praia (Desbloqueáveis)
+- **Pescador:** conta histórias sobre o mar e relacionamentos.
+- **Artista:** pinta quadros baseados nas memórias do casal.
+
+#### NPCs da Colina (Desbloqueáveis)
+- **Astrônomo:** aponta para as constelações do casal no céu.
+
+
+### 4.6. Clima Emocional
+
+Além dos estados visuais, o mundo tem um **clima diário** baseado na *qualidade* das interações recentes:
+
+- Um dia com mensagens carinhosas = sol, arco-íris, pássaros cantando.
+- Um dia sem interação = céu cinza, névoa, NPCs tristes.
+- Uma discussão real (pausa longa no app) = tempestade, raios, construções com telhados danificados.
+
+---
+
+## 5. Rituais e Marcos
+
+### 5.1. Rituais Diários
+- Lareira (mensagem)
+- Horta (regar/plantar)
+- Quiz (1 pergunta)
+
+### 5.2. Rituais Semanais
+- **Colagem na Árvore das Lembranças** (1 foto)
+
+### 5.3. Rituais Mensais
+- **Lua de Colheita:** uma vez por mês, o casal revisita tudo que plantaram juntos (fotos, mensagens, dates) e o mundo celebra com um festival de fogos.
+
+### 5.4. Aniversários
+- **Aniversário do mundo:** o dia que começaram no app vira uma data especial. NPCs dão presentes e o mundo ganha uma decoração permanente.
+- **Aniversário de relacionamento:** o app cria um capítulo especial no Diário do Mundo.
+
+---
+
+### 5.5. O Álbum das Conversas (Praia)
+
+Próximo à Juliana, na Praia, existe um **baú despretensioso** — algo simples, quase esquecido na areia.
+
+> *"Coloque aqui as coisas que não fazem sentido sozinhas, mas fazem sentido juntas."*
+
+O casal pode guardar ali:
+- Prints de conversas bobas
+- Fotos aleatórias do dia
+- Coisas sem contexto aparente
+- Momentos que pareciam insignificantes, mas eram importantes
+
+Cada foto ou mensagem colocada ali faz o **Apollo ronronar mais alto** e a **Juliana sorrir**.
+
+É uma mecânica que **honra o caos** — não precisa ter ordem, não precisa ser bonito. Só precisa ser **de vocês**.
+
+
+## 6. Estrutura do App (3 Abas)
+
+```
+┌─────────────────────────────────────────┐
+│  ABA 1: MUNDO                           │
+│  - Mapa arrastável com as áreas         │
+│  - Toque nos elementos pra interagir    │
+│  - NPCs andando devagar                 │
+│  - Eventos visuais e climáticos         │
+├─────────────────────────────────────────┤
+│  ABA 2: NÓS                             │
+│  - Quiz do dia                          │
+│  - Chat (com botão "enviar pelo carteiro")│
+│  - Botão de registrar date              │
+│  - Botão de "carinho virtual"           │
+│  - Galeria de fotos                     │
+│  - Calendário de dates                  │
+├─────────────────────────────────────────┤
+│  ABA 3: DIÁRIO                          │
+│  - Amor acumulado e streak              │
+│  - Fotos na Árvore das Lembranças       │
+│  - Histórico de eventos do mundo        │
+│  - "Dias juntos" contador               │
+│  - Descobertas desbloqueadas            │
+└─────────────────────────────────────────┘
+```
+
+### 6.1. Aba 1: O Mundo
+
+- **Mapa 2D isométrico** ou visão de cima (top-down).
+- O casal **não controla um personagem**. Eles tocam nos lugares.
+- Toque na **Lareira** → abre modal para deixar mensagem.
+- Toque na **Horta** → abre modal para plantar/regar/colher.
+- Toque no **NPC** → abre balão de fala.
+- Toque na **Árvore** → abre galeria de fotos.
+- **Arrastar** para explorar áreas maiores que a tela.
+- **Pinch** para zoom (opcional).
+
+### 6.2. Aba 2: Nós
+
+Aqui fica o que todo app de casal tem, mas com charme do mundo:
+- **Chat:** mensagens normais, com opção de "enviar pelo carteiro" (animação no mundo).
+- **Galeria de fotos:** as fotos aparecem também na galeria de arte do mundo, onde NPCs admiram.
+- **Calendário de dates:** quando registram um date, o mundo celebra.
+- **Quiz:** 1 pergunta por dia.
+- **Lembretes e metas** do casal.
+
+### 6.3. Aba 3: Descobertas
+
+Um diário/jornal ilustrado que mostra:
+- O que desbloquearam no mundo.
+- A "história" do relacionamento escrita pelas interações.
+- Estatísticas legais: *"Vocês já plantaram 47 flores juntos"*, *"O céu de vocês tem 89 estrelas"*.
+
+---
+
+## 7. Notificações (Com Charme)
+
+O app deve usar notificações como **personagens do mundo**, não como lembretes genéricos.
+
+| Tipo | Exemplo |
+|------|---------|
+| **Do parceiro** | *"[Parceiro] deixou uma brasa na lareira de vocês 🔥"* |
+| **Do mundo** | *"Uma flor rara desabrochou no jardim de vocês! 🌸"* |
+| **Lembrete gentil** | *"O céu tá com espaço pra mais uma estrela hoje... ⭐"* |
+| **Evento** | *"Um festival começou na praça do mundo de vocês! 🎉"* |
+| **Carteiro** | *"O carteiro encontrou uma carta perdida na estrada... 📬"* |
+
+**Nunca:** *"Você não entrou no app há 2 dias. Volte!"*
+
+---
+
+## 8. MVP — Nosso Mundo
+
+### 8.1. O Que Entra
+
+| Feature | Descrição |
+|---------|-----------|
+| **1 Mapa com 3 Áreas** | Vila Inicial (grátis), Praia (50 amor), Colina (120 amor) |
+| **Lareira** | Interação diária principal. Mensagem curta = amor |
+| **Horta** | Plantar → regar → colher em 24h. Cooperativo assíncrono |
+| **Quiz** | 1 pergunta por dia. Respostas combinam = mais amor |
+| **Árvore das Lembranças** | 1 foto por semana. NPCs sentam perto |
+| **Chat com Carteiro** | Mensagens normais + animação de entrega no mundo |
+| **3 NPCs** | Prefeito, Florista, Criança. Frases por estado de humor |
+| **Eventos Visuais** | 3 estados do mundo (triste/neutro/feliz) |
+| **Notificação Diária** | 1 só, com charme do mundo |
+
+### 8.2. O Que Fica Fora (Versões Futuras)
+
+| Ideia | Versão |
+|-------|--------|
+| Minigames (planta/coleta em horários) | V2 |
+| Galeria de arte com NPCs admirando | V2 |
+| Múltiplos biomas (floresta, deserto, neve) | V2 |
+| Missões diárias complexas | V2 |
+| Carinhos virtuais animados | V2 |
+| Declarações pela coruja | V2 (só carteiro no MVP) |
+| Registro de dates com evento no mundo | V2 |
+| Constelações no céu | V2 |
+| Sistema de "guerras" entre NPCs | V2+ |
+
+### 8.3. Dia Típico no MVP
+
+**Manhã:**
+- Maria abre o app → vê o mundo → toca na lareira → deixa "Bom dia, meu amor ❤️" → fecha (30s)
+
+**Tarde:**
+- João abre o app → vê o carteiro entregando a mensagem de Maria → lê → toca na lareira → responde "Bom dia, linda!" → vê que a horta precisa de água → rega → fecha (1 min)
+
+**Noite:**
+- Maria abre → vê que João respondeu na lareira → faz o **quiz do dia** (*"Qual nossa música?"*) → responde "Perfect" → fecha (1 min)
+
+**Evento do dia:**
+- Amor do dia: 25 pts (alto)
+- O mundo fica no estado **Feliz**
+- Prefeito diz: *"A vila nunca esteve tão radiante! Obrigado por cuidarem dela."*
+- Aparece uma flor nova na horta
+
+---
+
+## 9. Monetização
+
+### 9.1. Modelo de Receita
+
+O app é **gratuito para baixar**, com monetização por:
+
+1. **Cosméticos Visuais** (principal fonte)
+2. **Áreas Premium** (expansões)
+3. **Subscription mensal**
+
+### 9.2. Cosméticos Visuais
+
+O mapa é a vitrine. Tudo que é bonito vende:
+
+| Item | Preço |
+|------|-------|
+| **Temas de Mundo** (Outono Dourado, Inverno Nevado, Primavera Sakura) | R$ 4,99 cada |
+| **Skins de Construções** (Conto de Fadas, Tecnológicas, Rústicas) | R$ 2,99 pacote |
+| **Roupas de NPCs** (Prefeito de smoking, Florista de vestido de gala) | R$ 1,99 cada |
+| **Efeitos Especiais** (Fogos de artifício permanentes, Borboletas douradas) | R$ 3,99 |
+| **Molduras para Fotos** (na Árvore das Lembranças) | R$ 0,99 - R$ 1,99 |
+
+### 9.3. Áreas Premium (DLC)
+
+- Vila Inicial = grátis
+- Praia = desbloqueia com amor OU R$ 6,99
+- Colina = desbloqueia com amor OU R$ 6,99
+- Floresta Encantada = R$ 9,99
+- Cidade dos Sonhos = R$ 9,99
+
+### 9.4. Subscription — "Mundo Perfeito" (R$ 9,90/mês)
+
+- Acesso a todos os temas
+- NPCs exclusivos
+- Efeitos climáticos especiais todo mês
+- Backup ilimitado de memórias
+- Fotos ilimitadas na Árvore (no free: 1 por semana)
+- Badge especial no perfil
+
+### 9.5. Estratégia de Conversão
+
+- **Free:** 1 área, tema padrão, 1 foto/semana, NPCs básicos.
+- **Engajamento:** o casal vê outros usuários com mundos mais bonitos (social proof).
+- **Gatilho:** quando uma área é desbloqueada por amor, mostra: *"Você também pode desbloquear agora por R$ 6,99 e explorar hoje!"*
+- **Streak break:** se o streak de 7 dias quebrar, oferece 1 tema grátis para voltar.
+
+---
+
+## 10. Arte e Visual
+
+### 10.1. Estilo Artístico
+
+- **Calma e acolhimento** (não competitivo)
+- **Descoberta** (névoa nas bordas do mapa, áreas inexploradas)
+- **Crescimento orgânico** (construções que "crescem" como plantas)
+- **Paleta adaptativa:** tons quentes e dourados quando o amor está alto, azul acinzentado quando está baixo.
+
+### 10.2. Formato do Mapa
+
+- **2D isométrico leve** ou visão top-down.
+- **Modo retrato:** sempre. Não precisa virar o celular.
+- **Interface limpa:** botões grandes, tipografia legível, cores pastéis.
+- **Sem HUD de jogo:** não tem barra de vida, não tem inventário, não tem level. O "amor" é representado **pelo estado do mundo**.
+- **Animações sutis:** folhas balançando, fumaça subindo, estrelas piscando, NPCs andando devagar.
+
+### 10.3. Pipeline de Arte
+
+| Etapa | Descrição |
+|-------|-----------|
+| **Concept** | Concept artist define o estilo visual, paleta e mood |
+| **Tileset do Mapa** | Artista cria o fundo e elementos repetíveis |
+| **Spritesheets de NPCs** | 3-5 personagens, idle e walk cycle |
+| **VFX** | Partículas de fogo, fumaça, chuva, confetes |
+| **UI/UX** | Designer cria telas de quiz, chat, perfil, diário |
+
+**Alternativa com IA:** Gera bases no Midjourney/Stable Diffusion + artista faz cleanup e consistência de estilo.
+
+---
+
+## 11. Tecnologia
+
+### 11.1. Stack Principal: Flutter + Flame
+
+Para um produto comercial que precisa de performance, polimento e escalabilidade:
+
+| Camada | Tecnologia | Por Quê |
+|--------|-----------|---------|
+| **Framework** | Flutter | Performance nativa, UI fluida, um codebase para iOS e Android |
+| **Game Engine 2D** | Flame | Roda dentro de Flutter. Permite mapas interativos, partículas, animações, sprites |
+| **Backend/Banco (Lançamento)** | Supabase | Open-source, mais barato que Firebase, PostgreSQL real-time |
+| **Backend/Banco (Escala)** | Node.js + PostgreSQL + Redis | Controle total, custo previsível |
+| **Autenticação** | Supabase Auth / Firebase Auth | Login social (Google, Apple) |
+| **Notificações** | Firebase Cloud Messaging | Push notifications nativas |
+| **Storage de Fotos** | Supabase Storage / AWS S3 | Fotos do casal, árvore das lembranças |
+| **Hospedagem** | Google Play / App Store | Distribuição oficial |
+
+### 11.2. Por Que Flutter + Flame?
+
+| Critério | Flutter + Flame | React Native | Unity |
+|----------|----------------|--------------|-------|
+| Tamanho do app | ~15-20MB | ~20-30MB | 100MB+ |
+| Performance gráfica | 60fps nativo, GPU-acelerado | Ruim pra animação constante | Excelente, mas overkill |
+| Integração nativa | Perfeita (notificações, IAP, login) | Boa | Trabalhosa |
+| UI de app + mundo | Mesma codebase, transição fluida | Possível, mas hacky | Dois mundos separados |
+| Monetização | IAP nativo, ads, subscriptions fáceis | Idem | Complexo |
+| Curva de aprendizado | Média | Baixa | Alta |
+
+**Flame** é uma game engine 2D que roda *dentro* de Flutter. Telas normais de app (chat, quiz, perfil) são Flutter puro. O **mapa interativo** é um `FlameGame` dentro de uma tela.
+
+### 11.3. Arquitetura do Mapa com Flame
+
+```dart
+class MundoDoCasal extends FlameGame with TapCallbacks, PanDetector {
+  late SpriteComponent mapaFundo;
+  late LareiraComponent lareira;
+  late HortaComponent horta;
+  late List<NPCComponent> npcs;
+
+  @override
+  Future<void> onLoad() async {
+    // Fundo do mapa (imagem grande, parallax opcional)
+    mapaFundo = SpriteComponent(
+      sprite: await loadSprite('mapa_vila.png'),
+      size: Vector2(2000, 2000),
+    );
+    add(mapaFundo);
+
+    // Elementos interativos
+    lareira = LareiraComponent(posicao: Vector2(500, 600));
+    horta = HortaComponent(posicao: Vector2(300, 800));
+    addAll([lareira, horta]);
+
+    // NPCs com comportamento simples
+    npcs = [
+      NPCComponent(tipo: 'prefeito', posicao: Vector2(700, 500)),
+      NPCComponent(tipo: 'florista', posicao: Vector2(400, 700)),
+    ];
+    addAll(npcs);
+
+    // Câmera segue o toque/drag do usuário
+    camera.viewfinder.anchor = Anchor.topLeft;
+  }
+
+  @override
+  void onPanUpdate(DragUpdateInfo info) {
+    // Arrastar o mapa
+    camera.moveBy(-info.delta.global);
+  }
+}
+```
+
+### 11.4. Componentes Interativos
+
+Cada elemento do mapa é um **componente vivo** que reage ao toque e ao estado do amor:
+
+**Lareira:**
+- Sprite base + partículas de fogo
+- Intensidade do fogo muda conforme o amor (partículas aumentam/diminuem)
+- Toque abre modal do Flutter nativo
+- Troca de sprite conforme nível: fogo baixo → médio → forte → forja iluminando
+
+**Horta:**
+- Sprite do canteiro
+- Sprites de plantas que aparecem conforme estado (vazio, broto, crescido, florido)
+- Toque abre modal para plantar, regar ou colher
+
+**NPCs:**
+- Spritesheets com idle e walk cycle
+- Movimento simples: vai até um ponto, para, espera, escolhe novo destino
+- Balão de fala ao tocar
+- Roupas e humor mudam conforme estado do mundo
+
+### 11.5. Efeitos Visuais com Flame
+
+| Efeito | Implementação |
+|--------|--------------|
+| **Fogo da Lareira** | `ParticleSystemComponent` com partículas aceleradas para cima |
+| **Chuva/Tempestade** | `ParticleSystemComponent` com partículas de água caindo |
+| **Fumaça** | Partículas com opacidade decrescente e movimento ondulante |
+| **Confetes/Fogos** | Partículas explosivas com cores variadas |
+| **Borboletas/Pássaros** | `SpriteAnimationComponent` com path simples |
+| **Névoa nas bordas** | Overlay semi-transparente com gradiente |
+| **Brilho do amor alto** | `ColorEffect` ou `GlowEffect` em elementos do mapa |
+
+### 11.6. Backend e Dados
+
+**Estrutura de Dados por Casal:**
+
+```json
+{
+  "casal_id": "uuid",
+  "amor_total": 245,
+  "streak_dias": 12,
+  "data_criacao": "2026-01-15",
+  "mundo": {
+    "estado": "feliz",
+    "areas_desbloqueadas": ["vila", "praia"],
+    "horta": [
+      { "posicao": 1, "tipo": "rosa", "estado": "florido", "plantado_em": "..." }
+    ],
+    "lareira_ultima_mensagem": "...",
+    "npcs": [
+      { "tipo": "prefeito", "humor": "feliz", "posicao": {"x": 700, "y": 500} }
+    ]
+  },
+  "interacoes_hoje": {
+    "lareira": true,
+    "quiz": true,
+    "horta_rega": false
+  },
+  "fotos_arvore": ["url1", "url2"],
+  "historico_eventos": [...]
+}
+```
+
+**Processamento Diário:**
+- A cada 24h, o backend calcula o amor do dia anterior.
+- Atualiza o estado do mundo (triste/neutro/feliz).
+- Gera os eventos do dia.
+- Envia notificação: *"A vila de vocês acordou. Veja o que aconteceu hoje!"*
+
+### 11.7. Escalabilidade
+
+| Fase | Usuários | Stack |
+|------|----------|-------|
+| **Lançamento** | 0 - 1.000 | Supabase (Firestore-like + Auth + Storage) |
+| **Crescimento** | 1.000 - 50.000 | Node.js + PostgreSQL + Redis (cache de estado do mundo) |
+| **Escala** | 50.000+ | AWS/GCP com microserviços, CDN para assets, read replicas |
+
+**Por que migrar de Supabase:**
+- Custo previsível em escala
+- Queries complexas (ex: "casais que não interagiram há 3 dias")
+- Controle total de performance
+
+---
+
+## 12. Métricas de Sucesso
+
+### 12.1. Métricas de Engajamento
+
+| Métrica | Meta |
+|---------|------|
+| **D1 Retention** | 40%+ |
+| **D7 Retention** | 25%+ |
+| **D30 Retention** | 15%+ |
+| **Streak médio** | 7+ dias |
+| **Interações por dia** | 2+ (lareira + quiz) |
+| **Tempo no app** | 2-3 minutos por sessão |
+
+### 12.2. Métricas de Monetização
+
+| Métrica | Meta |
+|---------|------|
+| **Conversão para pago** | 3-5% |
+| **ARPU mensal** | R$ 2,00+ |
+| **LTV** | R$ 30+ |
+| **Churn da subscription** | <10% mensal |
+
+### 12.3. Métricas Qualitativas
+
+- *"Eu fiquei preocupado quando a casa quebrou e a gente não tinha interagido"*
+- *"A gente abre todo dia antes de dormir pra ver o que aconteceu"*
+- *"Parece que o mundo é realmente nosso"*
+
+---
+
+## 12.5. Expansão Social — Visitar Mundos de Outros Casais
+
+> **Aviso:** esta feature é planejada para o V2.0+, não para o MVP.
+> O Romance Planet nasceu como espaço íntimo. A socialização só deve existir se preservar esse núcleo.
+
+### 12.5.1. Por Que Social?
+
+A ideia surgiu naturalmente: se cada casal tem um mundo único, bonito e vivo, por que não deixar outros casais **visitar**, se inspirar e até deixar um carinho simbólico?
+
+Mas há um risco real: o app é um **espelho íntimo** do relacionamento. Fotos, mensagens, memórias de dates — tudo isso está no mundo. Abrir isso para estranhos sem cuidado destrói a proposta.
+
+### 12.5.2. Arquitetura de Privacidade
+
+Tudo que é social precisa ser **opt-in por elemento**, nunca opt-out.
+
+#### Nível 1 — O Que Pode Ser Público
+
+| Elemento | Pode ser público? | Default |
+|----------|------------------|---------|
+| Visual do mundo (como ele está) | ✅ Sim | ❌ Não |
+| Nome dos NPCs | ✅ Sim | ❌ Não |
+| Construções e áreas desbloqueadas | ✅ Sim | ❌ Não |
+| Fotos na Árvore das Lembranças | ❌ Nunca | ❌ Não |
+| Mensagens da Lareira | ❌ Nunca | ❌ Não |
+| Quiz e respostas | ❌ Nunca | ❌ Não |
+| Chat | ❌ Nunca | ❌ Não |
+| Fotos de perfil do casal | ✅ Sim (avatar genérico) | ❌ Não |
+
+#### Nível 2 — Modos de Visita
+
+| Modo | O Que Mostra | Pra Quem |
+|------|-------------|----------|
+| **Fechado** | Nada. Só eles veem. | Padrão |
+| **Amigos** | Mundo visual + construções + nome do casal | Casais que eles seguem de volta |
+| **Público** | Mundo visual + construções + nome genérico | Qualquer um no app |
+| **Evento** | Mundo decorado pra ocasião | Convidados específicos |
+
+#### Nível 3 — O Que Visitantes Podem Fazer
+
+✅ **Podem:**
+- Andar pelo mapa (só visualizar, não tocar em nada)
+- Deixar um **"presente simbólico"** (flor 🌸, balão 🎈, foguete de confete 🎉, bilhete ✉️)
+- Ver uma **placa na entrada** com frase escolhida pelo casal
+
+❌ **NUNCA podem:**
+- Ler mensagens
+- Ver fotos privadas
+- Interagir com NPCs
+- Saber o nome real do casal
+- Enviar mensagens diretas
+- Comentar
+
+### 12.5.3. A Aba "Explorar"
+
+```
+┌─────────────────────────────────────────┐
+│  EXPLORAR                               │
+│                                         │
+│  [🔥 Mais Amados]  [🌱 Novos]  [🎲 Aleatório] │
+│                                         │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐ │
+│  │ 🏝️      │  │ 🏔️      │  │ 🌸      │ │
+│  │ Mundo   │  │ Mundo   │  │ Mundo   │ │
+│  │ de Ana  │  │ de João │  │ de Lia  │ │
+│  │ & Pedro │  │ & Maria │  │ & Caio  │ │
+│  │ ❤️ 1.2k │  │ ❤️ 890  │  │ ❤️ 2.1k │ │
+│  └─────────┘  └─────────┘  └─────────┘ │
+│                                         │
+│  [🎯 Mundo do Dia]                      │
+│  Um mundo escolhido pela comunidade     │
+│                                         │
+│  [🏆 Ranking de Streaks]                │
+│  Casais com maior sequência de amor     │
+└─────────────────────────────────────────┘
+```
+
+### 12.5.4. Mecânicas Sociais
+
+#### Presentes Simbólicos
+Visitantes podem deixar 1 item decorativo por dia em mundos públicos. É carinho sem exposição.
+
+> *"Alguém deixou uma flor no mundo de vocês! 🌸"*
+
+Pode ser anônimo ou identificado (configurável pelo visitante).
+
+#### Desafios Comunitários
+> *"Nesta semana, todos os mundos que registrarem 3 dates ganham uma decoração especial de arco-íris!"*
+
+Cria senso de comunidade sem competição direta.
+
+#### Mundo do Dia
+Um mundo público é escolhido aleatoriamente e destacado. O casal ganha um prêmio (tema grátis, NPC exclusivo).
+
+#### Pacto de Mundos
+Se dois casais são amigos, podem fazer um pacto:
+- Uma **ponte virtual** conecta os dois mundos
+- NPCs de um mundo visitam o outro ocasionalmente
+- Eventos conjuntos (festivais)
+
+#### Heróis da Semana
+Ranking baseado em **carinho recebido** (presentes de visitantes), não em "beleza". Evita comparação estética.
+
+### 12.5.5. O Jardim Público (Alternativa Segura)
+
+Se a socialização completa for muito arriscada, existe uma alternativa mais gentil:
+
+Uma **única área comunitária** dentro do app onde TODOS os casais contribuem:
+- Cada casal pode plantar **1 flor no Jardim Público** por semana
+- O jardim cresce conforme mais casais participam
+- Dá pra ver quantos casais estão "regando o amor" no mundo
+- Sem expor mundos individuais
+- Sem comparação
+- Sem stalking
+
+> *"Cada flor aqui é um casal que escolheu cuidar do amor hoje."*
+
+### 12.5.6. Monetização Social
+
+| Feature | Free | Pago |
+|---------|------|------|
+| Mundo público | ✅ | ✅ |
+| Presentes básicos | ✅ | ✅ |
+| Presentes premium | ❌ | 💎 R$ 1,99 pacote |
+| Pacto de mundos | ✅ (1) | 💎 R$ 4,99 ilimitado |
+| Ver quem visitou | ❌ | 💎 R$ 2,99/mês |
+| Tema exclusivo de comunidade | ❌ | 💎 Evento sazonal |
+| Destaque no Explorar | ❌ | 💎 R$ 9,99/semana |
+
+### 12.5.7. Por Que Não No MVP
+
+1. **Aumenta complexidade técnica em 3x** (moderação, privacidade, reports, mutual follows)
+2. **Dilui a mensagem** do produto (de "nosso refúgio" pra "rede social")
+3. **Cria vetor de churn** (casais que não querem exposição podem desinstalar)
+4. **Exige moderação** (e moderação de conteúdo custa caro)
+
+> **Regra:** lança o app íntimo primeiro. Deixa os casais se apaixonarem pelo mundo **deles**. Depois, se a comunidade pedir, abre uma janela — com muitos trancos.
+
+---
+
+## 13. Roadmap de Produto
+
+### V1.0 — MVP (Mês 1-3)
+- 1 mapa com 3 áreas (Vila, Praia, Colina)
+- Lareira, Horta, Quiz, Chat com Carteiro
+- 3 NPCs, 3 estados visuais
+- Login com Google/Apple
+- Notificações básicas
+
+### V1.5 — Polimento (Mês 4-5)
+- Animações de partículas (fogo, chuva, confetes)
+- NPCs andando com pathfinding simples
+- Árvore das Lembranças com upload de foto
+- Sistema de conquistas
+
+### V2.0 — Expansão (Mês 6-8)
+- Novas áreas (Floresta, Cidade dos Sonhos)
+- Minigames cooperativos
+- Constelações no céu
+- Galeria de arte com NPCs admirando
+- Loja de cosméticos
+- **Jardim Público** (área comunitária segura)
+
+### V2.5 — Social (Mês 9-10)
+- **Aba Explorar** (visitar mundos de outros casais)
+- Sistema de privacidade e modos de visita
+- Presentes simbólicos entre casais
+- Pacto de mundos (conectar com amigos)
+- Convite de casais (referral)
+- Rankings privados entre amigos
+- Eventos sazonais (Natal, Dia dos Namorados)
+- Jardim Público expandido
+
+### V3.0 — Subscription (Mês 11-12)
+- Lançamento do "Mundo Perfeito"
+- Backup ilimitado
+- Temas exclusivos
+- NPCs premium
+
+---
+
+## 14. Considerações Finais
+
+### 14.1. O Que Torna Isso Especial
+
+1. **Metáfora poderosa:** o mundo como espelho do relacionamento.
+2. **Interação rápida:** 30 segundos por dia é suficiente.
+3. **Cooperação assíncrona:** não precisam estar online juntos.
+4. **Descoberta progressiva:** sempre há algo novo para ver.
+5. **Emocional, não racional:** não é produtividade, é afeto.
+
+### 14.2. Riscos e Mitigações
+
+| Risco | Mitigação |
+|-------|-----------|
+| **Ansiedade de streak** | Mundo aguenta 2-3 dias sem interação; reparo é fácil |
+| **Monotonia** | Eventos aleatórios, novas áreas, temas sazonais |
+| **Um parceiro desengajado** | Notificações gentis, recompensas por retorno |
+| **Término do relacionamento** | Opção de "arquivar" o mundo; não apaga memórias |
+| **Custo de arte** | Começa com estilo simples e consistente; evolui com receita |
+
+### 14.3. A Frase que Resume
+
+> **"Um app onde o casal responde 1 quiz e deixa 1 mensagem por dia, e uma ilustração do mundo deles fica mais bonita ou mais triste dependendo disso. O mundo acompanha o amor deles. Eles não jogam o mundo — eles o alimentam."**
+
+### 14.4. Sobre a Origem
+
+O Romance Planet não nasceu de uma análise de mercado. Nasceu de um garoto que tentava acompanhar o caos de uma garota chamada Juliana, e no processo, descobriu que o amor não precisa ser organizado para ser real — mas que um lugar organizado pode ajudar o amor a florescer.
+
+A Juliana pode não ter ficado, mas ela deixou uma semente. E essa semente está virando floresta.
+
+O Apollo, com suas três patas, lembra que não precisamos ser perfeitos para correr atrás do que amamos.
+
+> *"Às vezes o caos é só amor que não sabe se organizar."*
+
+---
+
+*Documento criado para o produto Romance Planet.*
+*Em memória do caos e da ordem que, por um tempo, tentaram dançar juntos.*

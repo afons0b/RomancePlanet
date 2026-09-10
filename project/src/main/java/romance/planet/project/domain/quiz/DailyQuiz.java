@@ -15,9 +15,14 @@ import jakarta.persistence.UniqueConstraint;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import romance.planet.project.domain.couple.Couple;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(
         name = "daily_quizzes",
@@ -61,16 +66,4 @@ public class DailyQuiz {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    protected DailyQuiz() {
-    }
-
-    public UUID getId() { return id; }
-    public Couple getCouple() { return couple; }
-    public QuizQuestion getQuestion() { return question; }
-    public LocalDate getQuizDate() { return quizDate; }
-    public DailyQuizStatus getStatus() { return status; }
-    public QuizResult getResult() { return result; }
-    public Integer getAwardedPoints() { return awardedPoints; }
-    public Instant getCompletedAt() { return completedAt; }
-    public Instant getCreatedAt() { return createdAt; }
 }

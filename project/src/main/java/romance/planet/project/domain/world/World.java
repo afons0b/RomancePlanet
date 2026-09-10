@@ -14,10 +14,15 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import java.time.Instant;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import romance.planet.project.domain.couple.Couple;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "worlds")
 public class World {
@@ -49,14 +54,4 @@ public class World {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    protected World() {
-    }
-
-    public UUID getId() { return id; }
-    public Couple getCouple() { return couple; }
-    public int getLoveTotal() { return loveTotal; }
-    public WorldState getState() { return state; }
-    public long getVersion() { return version; }
-    public Instant getCreatedAt() { return createdAt; }
-    public Instant getUpdatedAt() { return updatedAt; }
 }

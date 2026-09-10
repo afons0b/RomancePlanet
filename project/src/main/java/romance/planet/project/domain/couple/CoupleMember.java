@@ -12,9 +12,14 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.Instant;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import romance.planet.project.domain.user.User;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(
         name = "couple_members",
@@ -44,12 +49,4 @@ public class CoupleMember {
     @Column(name = "left_at")
     private Instant leftAt;
 
-    protected CoupleMember() {
-    }
-
-    public UUID getId() { return id; }
-    public Couple getCouple() { return couple; }
-    public User getUser() { return user; }
-    public Instant getJoinedAt() { return joinedAt; }
-    public Instant getLeftAt() { return leftAt; }
 }

@@ -13,8 +13,13 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "couples")
 public class Couple {
@@ -41,13 +46,4 @@ public class Couple {
     @Column(name = "ended_at")
     private Instant endedAt;
 
-    protected Couple() {
-    }
-
-    public UUID getId() { return id; }
-    public CoupleStatus getStatus() { return status; }
-    public String getTimezone() { return timezone; }
-    public CoupleInvite getCreatedFromInvite() { return createdFromInvite; }
-    public Instant getCreatedAt() { return createdAt; }
-    public Instant getEndedAt() { return endedAt; }
 }

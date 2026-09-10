@@ -13,10 +13,15 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import romance.planet.project.domain.user.User;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "couple_invites")
 public class CoupleInvite {
@@ -57,17 +62,4 @@ public class CoupleInvite {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    protected CoupleInvite() {
-    }
-
-    public UUID getId() { return id; }
-    public User getSender() { return sender; }
-    public User getRecipient() { return recipient; }
-    public String getRecipientEmail() { return recipientEmail; }
-    public String getTokenHash() { return tokenHash; }
-    public InviteStatus getStatus() { return status; }
-    public Instant getExpiresAt() { return expiresAt; }
-    public Instant getAcceptedAt() { return acceptedAt; }
-    public Instant getCreatedAt() { return createdAt; }
-    public Instant getUpdatedAt() { return updatedAt; }
 }

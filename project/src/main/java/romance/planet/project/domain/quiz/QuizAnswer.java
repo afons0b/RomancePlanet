@@ -12,9 +12,14 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.Instant;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import romance.planet.project.domain.user.User;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(
         name = "quiz_answers",
@@ -47,13 +52,4 @@ public class QuizAnswer {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    protected QuizAnswer() {
-    }
-
-    public UUID getId() { return id; }
-    public DailyQuiz getDailyQuiz() { return dailyQuiz; }
-    public User getUser() { return user; }
-    public String getAnswerText() { return answerText; }
-    public String getNormalizedAnswer() { return normalizedAnswer; }
-    public Instant getCreatedAt() { return createdAt; }
 }
