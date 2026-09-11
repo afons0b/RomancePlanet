@@ -21,6 +21,7 @@ Sob `src/main/java/romance/planet/project/`:
 - `auth/dto/RegisterResponse.java`
 - `config/PasswordEncoderConfig.java`
 - `api/error/ApiExceptionHandler.java`
+- `api/error/ApiProblemDetail.java`
 
 Sob `src/test/`:
 
@@ -45,16 +46,21 @@ Também criado este relatório, `REGISTER_IMPLEMENTATION.md`.
 - Testcontainers usa `postgres:17`, banco isolado e migrations existentes. O teste de unicidade persiste diretamente duas entidades com o mesmo e-mail, sem pré-consulta e sem paralelismo.
 - Mockito usa mocks por subclasses, evitando a dependência de instrumentação dinâmica para os mocks destes testes.
 
-## Validação
+## Validação final — 2026-09-11
 
-- `./mvnw clean test`: fontes e testes compilaram; 21 testes reportados, 18 passaram e 3 tiveram erro de inicialização devido à indisponibilidade do Docker (contextLoads e os dois testes de integração).
-- Os 18 testes de service/API cobrem normalização anterior à consulta e persistência, BCrypt, LOCAL/ACTIVE, duplicidade prévia e por constraint, validações, JSON inválido, limites de tamanho, resposta pública, Location e erros internos genéricos.
-- `./mvnw -Dtest=RegisterUserServiceTests,RegisterApiTests test`: 18 testes passaram, BUILD SUCCESS.
-- `git diff --check`: sem problemas de whitespace.
+- Após a remoção de `instance`, a suíte completa foi executada com `sg docker -c './mvnw clean test'`: **Tests run: 21, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS** (12,751 s). O grupo Docker já atribuído ao usuário precisou ser ativado no shell do agente. Foram executados 15 testes de API, 3 de service, 2 de integração com PostgreSQL 17 e 1 de inicialização do contexto.
+- A primeira tentativa neste ambiente terminou com BUILD FAILURE (18 passaram, 3 erros por falta de acesso ao Docker). Esse bloqueio foi resolvido antes da execução final acima.
+- Teste HTTP real: POST em `http://localhost:8090/api/v1/auth/register`, com nome válido, senha descartável gerada em memória e e-mail `email-invalido`, retornou **400**. Corpo: `{"status":400,"detail":"Campos inválidos","title":"Bad Request","errors":{"email":"deve ser um endereço de e-mail bem formado"}}`. A resposta foi verificada quanto à ausência de instance, senha, hash, stack trace e SQL.
+- Configuração local do IntelliJ `ProjectApplication`: **SERVER_PORT=8090**. O arquivo principal mantém `port: ${SERVER_PORT:8080}` e não foi alterado.
+- Consulta direta ao PostgreSQL do Compose: último usuário por created_at, id `057d3959-e7c0-48df-a667-7d2fbbdda8cb`, nome `afonso`, e-mail `ana.teste.8096@examplecom`. Nome e e-mail passaram nas verificações SQL de normalização. Provedor LOCAL, auth_subject nulo, status ACTIVE.
+- O campo password_hash contém BCrypt, com prefixo `$2a$10$` e tamanho 60. Não foi impresso o hash completo. A tabela não possui coluna de senha original; os testes também confirmam que a senha persistida não é texto puro e corresponde ao hash BCrypt. A senha original desse registro não foi consultada nem fornecida ao agente.
+- Timestamps desse registro, em UTC: created_at `2026-09-11 19:55:39.761806`; updated_at `2026-09-11 19:55:39.761819`.
+- O usuário já confirmou manualmente cadastro válido com 201/Location, resposta pública e duplicidade com 409. Validações de campos e omissão de instance também estão cobertas pelos testes automatizados.
+- `git diff --check`: sem problemas de whitespace. Diff pendente restrito ao relatório, ApiExceptionHandler, ApiProblemDetail e RegisterApiTests. Arquivos locais da IDE ficam fora do commit.
 
-## Pendências e limitações
+## Situação
 
-Os três testes dependentes do PostgreSQL precisam ser executados localmente com Docker disponível usando `./mvnw clean test`. O socket do Docker deste ambiente não permite acesso; portanto, a unicidade no PostgreSQL e a inicialização real do contexto não foram verificadas em execução aqui. Os testes não são ignorados automaticamente quando Docker está indisponível.
+Validação final do cadastro concluída. Nenhuma funcionalidade adicional foi implementada. Nenhuma senha real foi incluída no relatório ou no novo diff.
 
 ## Diff resumido
 

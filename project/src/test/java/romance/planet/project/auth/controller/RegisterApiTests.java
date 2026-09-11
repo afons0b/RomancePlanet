@@ -30,7 +30,9 @@ class RegisterApiTests {
     @BeforeEach
     void setup() {
         mvc = MockMvcBuilders.standaloneSetup(new AuthController(service))
-                .setControllerAdvice(new ApiExceptionHandler()).build();
+                .setControllerAdvice(new ApiExceptionHandler())
+                .alwaysExpect(jsonPath("$.instance").doesNotHaveJsonPath())
+                .build();
     }
 
     @Test

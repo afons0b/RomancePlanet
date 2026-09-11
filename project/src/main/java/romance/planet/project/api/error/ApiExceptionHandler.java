@@ -58,6 +58,6 @@ public class ApiExceptionHandler {
     }
 
     private ProblemDetail problem(HttpStatus status, String detail) {
-        return ProblemDetail.forStatusAndDetail(status, detail);
+        return new ApiProblemDetail(status, detail);
     }
 }
