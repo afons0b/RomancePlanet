@@ -24,6 +24,7 @@ import org.springframework.web.context.WebApplicationContext;
 import romance.planet.project.PostgresTestSupport;
 import romance.planet.project.api.error.ApiProblemDetail;
 import romance.planet.project.security.handler.ApiAccessDeniedHandler;
+import romance.planet.project.security.service.LocalUserDetailsService;
 import tools.jackson.databind.ObjectMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -121,8 +122,9 @@ class SecurityIntegrationTests extends PostgresTestSupport {
     }
 
     @Test
-    void defaultUserIsNotAutoConfigured() {
-        assertThat(context.getBeansOfType(UserDetailsService.class)).isEmpty();
+    void onlyLocalUserDetailsServiceIsConfigured() {
+        assertThat(context.getBeansOfType(UserDetailsService.class)).hasSize(1);
+        assertThat(context.getBean(UserDetailsService.class)).isInstanceOf(LocalUserDetailsService.class);
     }
 
     @RestController
