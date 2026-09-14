@@ -15,6 +15,7 @@ import romance.planet.project.domain.user.*;
 import romance.planet.project.repository.UserRepository;
 
 import static org.assertj.core.api.Assertions.*;
+import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -28,14 +29,16 @@ class RegisterIntegrationTests extends PostgresTestSupport {
     @BeforeEach
     void setup() {
         users.deleteAll();
-        mvc = MockMvcBuilders.webAppContextSetup(context).build();
+        mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
     }
 
     @Test
     void registersLocalUserAndRejectsDuplicateRequest() throws Exception {
         String json = "{\"displayName\":\" Ana   Maria \",\"email\":\" ANA@EXAMPLE.COM \",\"password\":\"password123\"}";
         var response = mvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(json))
-                .andExpect(status().isCreated()).andExpect(jsonPath("$.length()").value(5))
+                .andExpect(status().isCreated())
+                .andExpect(result -> assertThat(result.getRequest().getSession(false)).isNull())
+                .andExpect(jsonPath("$.length()").value(5))
                 .andExpect(jsonPath("$.email").value("ana@example.com"))
                 .andExpect(jsonPath("$.displayName").value("Ana Maria"))
                 .andExpect(jsonPath("$.status").value("ACTIVE"))

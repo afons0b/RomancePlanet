@@ -1,4 +1,9 @@
 spring:
+  autoconfigure:
+    # Temporário: remover na etapa 2 ao fornecer o UserDetailsService do PostgreSQL.
+    exclude:
+      - org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+
   application:
     name: romance-planet
 
