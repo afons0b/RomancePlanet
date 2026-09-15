@@ -3,6 +3,9 @@ package romance.planet.project.config;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
+import org.springframework.core.io.FileSystemResource;
+import romance.planet.project.security.keys.JwtRsaKeyPair;
+import static org.mockito.Mockito.*;
 import java.time.Duration;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
@@ -30,6 +33,36 @@ class JwtConfigTests {
                         "security.jwt.clock-skew=30s",
                         "security.jwt.public-key=" + keys.publicKey().toUri(),
                         "security.jwt.private-key=" + keys.privateKey().toUri());
+    }
+
+    @Test
+    void loadsEachResourceOncePerContextForBothEncoderAndDecoder() throws Exception {
+        var keys = JwtTestSupport.testKeys();
+        var publicResource = spy(new FileSystemResource(keys.publicKey()));
+        var privateResource = spy(new FileSystemResource(keys.privateKey()));
+        var configured = runner().withInitializer(context -> context.addProtocolResolver((location, loader) ->
+                switch (location) {
+                    case "counted:public" -> publicResource;
+                    case "counted:private" -> privateResource;
+                    default -> null;
+                }))
+                .withPropertyValues("security.jwt.public-key=counted:public",
+                        "security.jwt.private-key=counted:private");
+        configured.run(context -> {
+            assertThat(context).hasNotFailed().hasSingleBean(JwtRsaKeyPair.class);
+            var pair = context.getBean(JwtRsaKeyPair.class);
+            context.getBean(JwtEncoder.class);
+            context.getBean(JwtDecoder.class);
+            assertThat(context.getBean(JwtRsaKeyPair.class)).isSameAs(pair);
+        });
+        verify(publicResource, times(1)).getInputStream();
+        verify(privateResource, times(1)).getInputStream();
+        // A new context must load its own pair, without a static cache.
+        configured.run(context -> {
+            assertThat(context).hasNotFailed().hasSingleBean(JwtEncoder.class).hasSingleBean(JwtDecoder.class);
+        });
+        verify(publicResource, times(2)).getInputStream();
+        verify(privateResource, times(2)).getInputStream();
     }
 
     @Test

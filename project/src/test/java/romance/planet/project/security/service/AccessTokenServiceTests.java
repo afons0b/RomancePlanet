@@ -20,6 +20,7 @@ import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import romance.planet.project.JwtTestSupport;
 import romance.planet.project.config.JwtConfig;
+import romance.planet.project.security.keys.JwtKeyLoader;
 import romance.planet.project.config.JwtProperties;
 
 import static org.assertj.core.api.Assertions.*;
@@ -34,7 +35,7 @@ class AccessTokenServiceTests {
     @BeforeEach
     void setup() {
         properties = JwtTestSupport.testProperties();
-        service = new AccessTokenService(new JwtConfig().jwtEncoder(properties), properties, CLOCK);
+        service = new AccessTokenService(new JwtConfig().jwtEncoder(properties, new JwtKeyLoader().load(properties.publicKey(), properties.privateKey())), properties, CLOCK);
         decoder = signatureDecoder((RSAPublicKey) JwtTestSupport.testKeys().keyPair().getPublic());
     }
 
@@ -68,7 +69,7 @@ class AccessTokenServiceTests {
     void usesConfiguredLifetimeIssuerAudienceAndKeyId() {
         var configured = new JwtProperties("another-issuer", "another-api", "another-key",
                 Duration.ofMinutes(3), properties.publicKey(), properties.privateKey(), properties.clockSkew());
-        var issuer = new AccessTokenService(new JwtConfig().jwtEncoder(configured), configured, CLOCK);
+        var issuer = new AccessTokenService(new JwtConfig().jwtEncoder(configured, new JwtKeyLoader().load(configured.publicKey(), configured.privateKey())), configured, CLOCK);
         var result = issuer.issue(UUID.randomUUID());
         Jwt jwt = decoder.decode(result.token());
         assertThat(jwt.getExpiresAt()).isEqualTo(jwt.getIssuedAt().plus(configured.accessTokenTtl()));
