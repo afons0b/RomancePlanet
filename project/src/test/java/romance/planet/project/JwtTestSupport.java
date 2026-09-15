@@ -22,6 +22,7 @@ public abstract class JwtTestSupport {
         registry.add("security.jwt.issuer", () -> "romance-planet-test");
         registry.add("security.jwt.audience", () -> "romance-planet-test-api");
         registry.add("security.jwt.key-id", () -> "test-key");
+        registry.add("security.jwt.clock-skew", () -> "30s");
         registry.add("security.jwt.access-token-ttl", () -> "15m");
         registry.add("security.jwt.public-key", () -> KEYS.publicKey().toUri().toString());
         registry.add("security.jwt.private-key", () -> KEYS.privateKey().toUri().toString());
@@ -34,7 +35,7 @@ public abstract class JwtTestSupport {
     public static JwtProperties testProperties() {
         return new JwtProperties("romance-planet-test", "romance-planet-test-api", "test-key",
                 Duration.ofMinutes(15), new FileSystemResource(KEYS.publicKey()),
-                new FileSystemResource(KEYS.privateKey()));
+                new FileSystemResource(KEYS.privateKey()), Duration.ofSeconds(30));
     }
 
     public static PemKeyPair writeKeyPair(Path directory, int bits) throws GeneralSecurityException, IOException {

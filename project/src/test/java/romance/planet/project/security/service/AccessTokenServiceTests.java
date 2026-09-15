@@ -67,7 +67,7 @@ class AccessTokenServiceTests {
     @Test
     void usesConfiguredLifetimeIssuerAudienceAndKeyId() {
         var configured = new JwtProperties("another-issuer", "another-api", "another-key",
-                Duration.ofMinutes(3), properties.publicKey(), properties.privateKey());
+                Duration.ofMinutes(3), properties.publicKey(), properties.privateKey(), properties.clockSkew());
         var issuer = new AccessTokenService(new JwtConfig().jwtEncoder(configured), configured, CLOCK);
         var result = issuer.issue(UUID.randomUUID());
         Jwt jwt = decoder.decode(result.token());

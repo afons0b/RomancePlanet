@@ -13,6 +13,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import romance.planet.project.JwtTestSupport;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -26,6 +27,7 @@ class JwtConfigTests {
                         "security.jwt.audience=romance-planet-api",
                         "security.jwt.key-id=romance-planet-local",
                         "security.jwt.access-token-ttl=15m",
+                        "security.jwt.clock-skew=30s",
                         "security.jwt.public-key=" + keys.publicKey().toUri(),
                         "security.jwt.private-key=" + keys.privateKey().toUri());
     }
@@ -33,7 +35,7 @@ class JwtConfigTests {
     @Test
     void initializesWithValidExternalKeysAndMetadata() {
         runner().run(context -> {
-            assertThat(context).hasNotFailed().hasSingleBean(JwtEncoder.class).hasSingleBean(Clock.class);
+            assertThat(context).hasNotFailed().hasSingleBean(JwtEncoder.class).hasSingleBean(JwtDecoder.class).hasSingleBean(Clock.class);
             assertThat(context.getBean(JwtProperties.class).accessTokenTtl()).isEqualTo(Duration.ofMinutes(15));
             assertThat(context.getBean(Clock.class).getZone()).isEqualTo(java.time.ZoneOffset.UTC);
         });
@@ -109,6 +111,20 @@ class JwtConfigTests {
     static Stream<Arguments> unsupportedFormats() {
         return Stream.of(Arguments.of("private-key", "PRIVATE KEY", "RSA PRIVATE KEY"),
                 Arguments.of("public-key", "PUBLIC KEY", "RSA PUBLIC KEY"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"-1s", "61s", "500ms"})
+    void rejectsInvalidClockSkew(String skew) {
+        runner().withPropertyValues("security.jwt.clock-skew=" + skew)
+                .run(context -> assertThat(context).hasFailed());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"0s", "30s", "60s"})
+    void acceptsBoundedClockSkew(String skew) {
+        runner().withPropertyValues("security.jwt.clock-skew=" + skew)
+                .run(context -> assertThat(context).hasNotFailed());
     }
 
     @Test

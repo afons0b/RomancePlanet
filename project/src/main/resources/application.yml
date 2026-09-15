@@ -27,6 +27,7 @@ security:
   jwt:
     issuer: ${JWT_ISSUER:romance-planet}
     audience: ${JWT_AUDIENCE:romance-planet-api}
+    clock-skew: ${JWT_CLOCK_SKEW:30s}
     access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:15m}
     key-id: ${JWT_KEY_ID:romance-planet-local}
     public-key: ${JWT_PUBLIC_KEY_PATH}
