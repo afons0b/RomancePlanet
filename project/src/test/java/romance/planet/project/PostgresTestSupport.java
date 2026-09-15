@@ -4,7 +4,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
-public abstract class PostgresTestSupport {
+public abstract class PostgresTestSupport extends JwtTestSupport {
     private static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:17");
 
     @DynamicPropertySource
