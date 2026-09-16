@@ -7,6 +7,8 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.AccountStatusException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -15,6 +17,11 @@ import romance.planet.project.auth.exception.InvalidRegistrationException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+    @ExceptionHandler({BadCredentialsException.class, AccountStatusException.class})
+    public ProblemDetail invalidCredentials(Exception exception) {
+        return problem(HttpStatus.UNAUTHORIZED, "Credenciais inválidas");
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail validation(MethodArgumentNotValidException exception) {
         ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Campos inválidos");

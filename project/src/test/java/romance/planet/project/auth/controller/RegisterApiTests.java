@@ -29,7 +29,7 @@ class RegisterApiTests {
 
     @BeforeEach
     void setup() {
-        mvc = MockMvcBuilders.standaloneSetup(new AuthController(service))
+        mvc = MockMvcBuilders.standaloneSetup(new AuthController(service, mock(romance.planet.project.auth.service.LoginService.class)))
                 .setControllerAdvice(new ApiExceptionHandler())
                 .alwaysExpect(jsonPath("$.instance").doesNotHaveJsonPath())
                 .build();
