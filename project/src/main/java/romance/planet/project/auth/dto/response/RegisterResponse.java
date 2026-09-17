@@ -1,4 +1,4 @@
-package romance.planet.project.auth.dto;
+package romance.planet.project.auth.dto.response;
 
 import java.time.Instant;
 import java.util.UUID;

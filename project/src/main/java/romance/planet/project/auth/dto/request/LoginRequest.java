@@ -1,4 +1,4 @@
-package romance.planet.project.auth.dto;
+package romance.planet.project.auth.dto.request;
 
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;

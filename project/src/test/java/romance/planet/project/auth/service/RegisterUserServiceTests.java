@@ -3,7 +3,7 @@ package romance.planet.project.auth.service;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import romance.planet.project.auth.dto.RegisterRequest;
+import romance.planet.project.auth.dto.request.RegisterRequest;
 import romance.planet.project.auth.exception.EmailAlreadyRegisteredException;
 import romance.planet.project.auth.exception.InvalidRegistrationException;
 import romance.planet.project.domain.user.AuthProvider;

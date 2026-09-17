@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import romance.planet.project.auth.dto.LoginRequest;
-import romance.planet.project.auth.dto.LoginResponse;
-import romance.planet.project.auth.dto.RegisterRequest;
-import romance.planet.project.auth.dto.RegisterResponse;
+import romance.planet.project.auth.dto.request.LoginRequest;
+import romance.planet.project.auth.dto.response.LoginResponse;
+import romance.planet.project.auth.dto.request.RegisterRequest;
+import romance.planet.project.auth.dto.response.RegisterResponse;
 import romance.planet.project.auth.service.LoginService;
 import romance.planet.project.auth.service.RegisterUserService;
 

@@ -13,7 +13,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import romance.planet.project.api.error.ApiExceptionHandler;
-import romance.planet.project.auth.dto.RegisterResponse;
+import romance.planet.project.auth.dto.response.RegisterResponse;
 import romance.planet.project.auth.exception.EmailAlreadyRegisteredException;
 import romance.planet.project.auth.service.RegisterUserService;
 import romance.planet.project.domain.user.UserStatus;

@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.*;
-import romance.planet.project.auth.dto.LoginRequest;
+import romance.planet.project.auth.dto.request.LoginRequest;
 import romance.planet.project.domain.user.UserStatus;
 import romance.planet.project.security.principal.LocalUserPrincipal;
 import romance.planet.project.security.service.AccessTokenService;

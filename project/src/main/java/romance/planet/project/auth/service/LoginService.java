@@ -4,8 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
-import romance.planet.project.auth.dto.LoginRequest;
-import romance.planet.project.auth.dto.LoginResponse;
+import romance.planet.project.auth.dto.request.LoginRequest;
+import romance.planet.project.auth.dto.response.LoginResponse;
 import romance.planet.project.security.principal.LocalUserPrincipal;
 import romance.planet.project.security.service.AccessTokenService;
 
