@@ -12,12 +12,12 @@ import org.springframework.security.authentication.*;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import romance.planet.project.api.error.ApiExceptionHandler;
+import romance.planet.project.auth.dto.response.LoginResponse;
 import romance.planet.project.auth.service.LoginService;
+import romance.planet.project.auth.service.LoginTokenService;
 import romance.planet.project.auth.service.RegisterUserService;
 import romance.planet.project.domain.user.UserStatus;
 import romance.planet.project.security.principal.LocalUserPrincipal;
-import romance.planet.project.security.service.AccessTokenService;
-import romance.planet.project.security.token.IssuedAccessToken;
 import tools.jackson.databind.json.JsonMapper;
 
 import static org.mockito.Mockito.*;
@@ -26,7 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 class LoginApiTests {
     private final AuthenticationManager manager = mock(AuthenticationManager.class);
-    private final AccessTokenService tokens = mock(AccessTokenService.class);
+    private final LoginTokenService tokens = mock(LoginTokenService.class);
     private final JsonMapper mapper = JsonMapper.builder().build();
     private MockMvc mvc;
 
@@ -42,7 +42,8 @@ class LoginApiTests {
         mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON).content(body("x")))
                 .andExpect(status().isOk()).andExpect(header().string("Cache-Control", "no-store"))
                 .andExpect(content().json("""
-                        {"accessToken":"test-placeholder","tokenType":"Bearer","expiresAt":"2026-01-01T00:15:00Z"}
+                        {"accessToken":"access-placeholder","tokenType":"Bearer","expiresAt":"2026-01-01T00:15:00Z",
+                         "refreshToken":"refresh-placeholder","refreshExpiresAt":"2026-01-31T00:00:00Z"}
                         """, org.springframework.test.json.JsonCompareMode.STRICT));
     }
 
@@ -106,7 +107,12 @@ class LoginApiTests {
     private void success() {
         var principal = new LocalUserPrincipal(UUID.randomUUID(), "ana@example.com", "unused", UserStatus.ACTIVE);
         when(manager.authenticate(any())).thenReturn(UsernamePasswordAuthenticationToken.authenticated(principal, null, principal.getAuthorities()));
-        when(tokens.issue(any())).thenReturn(new IssuedAccessToken("test-placeholder", Instant.parse("2026-01-01T00:15:00Z")));
+        when(tokens.issue(any())).thenReturn(new LoginResponse(
+                "access-placeholder",
+                "Bearer",
+                Instant.parse("2026-01-01T00:15:00Z"),
+                "refresh-placeholder",
+                Instant.parse("2026-01-31T00:00:00Z")));
     }
 
     private String body(String password) {

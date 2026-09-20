@@ -1,5 +1,7 @@
 package romance.planet.project.auth;
 
+import java.time.Instant;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
@@ -15,6 +17,7 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -25,6 +28,7 @@ import org.springframework.web.context.WebApplicationContext;
 import romance.planet.project.PostgresTestSupport;
 import romance.planet.project.domain.user.AuthProvider;
 import romance.planet.project.domain.user.UserStatus;
+import romance.planet.project.security.token.RefreshTokenHasher;
 import tools.jackson.databind.ObjectMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -43,6 +47,8 @@ class LoginIntegrationTests extends PostgresTestSupport {
     @Autowired ObjectMapper mapper;
     @Autowired JdbcTemplate jdbc;
     @Autowired PasswordEncoder encoder;
+    @Autowired JwtDecoder jwtDecoder;
+    @Autowired RefreshTokenHasher refreshTokenHasher;
     private MockMvc mvc;
 
     @BeforeEach
@@ -65,20 +71,61 @@ class LoginIntegrationTests extends PostgresTestSupport {
         var response = login(" \u2003" + email.toUpperCase(Locale.ROOT) + "\u2003 ", password)
                 .andExpect(status().isOk())
                 .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
-                .andExpect(jsonPath("$.length()").value(3))
+                .andExpect(jsonPath("$.length()").value(5))
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
-                .andExpect(jsonPath("$.expiresAt").isNotEmpty()).andReturn().getResponse();
-        String token = mapper.readTree(response.getContentAsByteArray()).get("accessToken").asText();
-        mvc.perform(get(PROTECTED).header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
+                .andExpect(jsonPath("$.expiresAt").isNotEmpty())
+                .andExpect(jsonPath("$.refreshExpiresAt").isNotEmpty()).andReturn().getResponse();
+        var json = mapper.readTree(response.getContentAsByteArray());
+        String accessToken = json.get("accessToken").asText();
+        String refreshToken = json.get("refreshToken").asText();
+        UUID userId = UUID.fromString(id);
+        assertThat(Instant.parse(json.get("expiresAt").asText())).isEqualTo(jwtDecoder.decode(accessToken).getExpiresAt());
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM refresh_sessions WHERE user_id = ?", Integer.class, userId))
+                .isOne();
+        assertThat(jdbc.queryForObject("SELECT expires_at FROM refresh_sessions WHERE user_id = ?", Instant.class, userId))
+                .isEqualTo(Instant.parse(json.get("refreshExpiresAt").asText()));
+        assertThat(jdbc.queryForObject("""
+                SELECT generation FROM refresh_tokens t
+                JOIN refresh_sessions s ON s.id = t.session_id WHERE s.user_id = ?
+                """, Integer.class, userId)).isZero();
+        byte[] storedHash = jdbc.queryForObject("""
+                SELECT token_hash FROM refresh_tokens t
+                JOIN refresh_sessions s ON s.id = t.session_id WHERE s.user_id = ?
+                """, byte[].class, userId);
+        assertThat(Arrays.equals(storedHash, refreshTokenHasher.hash(refreshToken))).isTrue();
+        assertThat(jdbc.queryForObject("""
+                SELECT row_to_json(t)::text FROM refresh_tokens t
+                JOIN refresh_sessions s ON s.id = t.session_id WHERE s.user_id = ?
+                """, String.class, userId)).doesNotContain(refreshToken);
+        mvc.perform(get(PROTECTED).header(HttpHeaders.AUTHORIZATION, "Bearer " + accessToken))
                 .andExpect(status().isOk()).andExpect(content().string(id));
         mvc.perform(get(PROTECTED)).andExpect(status().isUnauthorized());
         invalidCredentials(login(email, password.strip()));
     }
 
     @Test
+    void twoLoginsCreateIndependentRefreshSessions() throws Exception {
+        String password = UUID.randomUUID().toString();
+        UUID id = insertUser(AuthProvider.LOCAL, UserStatus.ACTIVE, password);
+        var first = mapper.readTree(login(email(id), password).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsByteArray());
+        var second = mapper.readTree(login(email(id), password).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsByteArray());
+        assertThat(first.get("refreshToken").asText()).isNotEqualTo(second.get("refreshToken").asText());
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM refresh_sessions WHERE user_id = ?", Integer.class, id))
+                .isEqualTo(2);
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM refresh_tokens t JOIN refresh_sessions s ON s.id = t.session_id
+                WHERE s.user_id = ? AND t.generation = 0
+                """, Integer.class, id)).isEqualTo(2);
+    }
+
+    @Test
     void wrongPasswordAndMissingUserReturnSameContract() throws Exception {
         UUID id = insertUser(AuthProvider.LOCAL, UserStatus.ACTIVE, UUID.randomUUID().toString());
         invalidCredentials(login(email(id), "incorrect"));
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM refresh_sessions WHERE user_id = ?", Integer.class, id))
+                .isZero();
         invalidCredentials(login(email(UUID.randomUUID()), "incorrect"));
     }
 

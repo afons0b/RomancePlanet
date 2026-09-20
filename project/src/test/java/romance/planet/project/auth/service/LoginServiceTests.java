@@ -5,17 +5,16 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.*;
 import romance.planet.project.auth.dto.request.LoginRequest;
+import romance.planet.project.auth.dto.response.LoginResponse;
 import romance.planet.project.domain.user.UserStatus;
 import romance.planet.project.security.principal.LocalUserPrincipal;
-import romance.planet.project.security.service.AccessTokenService;
-import romance.planet.project.security.token.IssuedAccessToken;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class LoginServiceTests {
     private final AuthenticationManager manager = mock(AuthenticationManager.class);
-    private final AccessTokenService tokens = mock(AccessTokenService.class);
+    private final LoginTokenService tokens = mock(LoginTokenService.class);
     private final LoginService service = new LoginService(manager, tokens);
 
     @Test
@@ -33,15 +32,19 @@ class LoginServiceTests {
             return UsernamePasswordAuthenticationToken.authenticated(principal, null, principal.getAuthorities());
         });
         Instant expiry = Instant.parse("2026-01-01T00:15:00Z");
-        when(tokens.issue(id)).thenReturn(new IssuedAccessToken("test-placeholder", expiry));
+        Instant refreshExpiry = Instant.parse("2026-01-31T00:00:00Z");
+        when(tokens.issue(id)).thenReturn(new LoginResponse(
+                "access-placeholder", "Bearer", expiry, "refresh-placeholder", refreshExpiry));
         var request = new LoginRequest("  ANA@EXAMPLE.COM  ", password);
         var response = service.login(request);
         assertThat(response.tokenType()).isEqualTo("Bearer");
         assertThat(response.expiresAt()).isEqualTo(expiry);
-        assertThat(response.accessToken()).isEqualTo("test-placeholder");
+        assertThat(response.refreshExpiresAt()).isEqualTo(refreshExpiry);
+        assertThat(response.accessToken()).isEqualTo("access-placeholder");
+        assertThat(response.refreshToken()).isEqualTo("refresh-placeholder");
         assertThat(input.get().getCredentials()).isNull();
         assertThat(request.toString()).isEqualTo("LoginRequest[redacted]");
-        assertThat(response.toString()).doesNotContain(response.accessToken());
+        assertThat(response.toString()).doesNotContain(response.accessToken(), response.refreshToken());
         verify(tokens).issue(id);
     }
 

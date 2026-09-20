@@ -1,6 +1,7 @@
 package romance.planet.project.auth.service;
 
 import java.time.Clock;
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.UUID;
@@ -30,7 +31,7 @@ public class RefreshSessionService {
     @Transactional
     public IssuedRefreshToken create(UUID userId) {
         Objects.requireNonNull(userId, "UUID do usuário é obrigatório");
-        var createdAt = clock.instant();
+        var createdAt = clock.instant().truncatedTo(ChronoUnit.MICROS);
         var expiresAt = createdAt.plus(properties.ttl());
         var session = RefreshSession.create(userId, createdAt, expiresAt);
         String original = generator.generate();
